@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: Erdős Problem 12 (Baier O(N^{2/3}/log N) Bound for Pairwise Coprime Sets)
+  description: 'Lean 4 formalization of Baier''s upper bound |A ∩ {1,...,N}| << N^{2/3}/log
+    N for infinitely many N for pairwise coprime Erdős-Sárközy sets (Erdős Problem
+    #12).'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B83
+  - 11N36
+sources:
+- title: A note on P-sets
+  authors:
+  - Stephan Baier
+  location: 'INTEGERS: Electronic Journal of Combinatorial Number Theory 4 (2004), #A13 (https://math.colgate.edu/~integers/e13/e13.pdf)'
+  type: paper
+  relationship: formalizes
+  note: Proves that any pairwise coprime Erdős–Sárközy P-set satisfies |A ∩ {1,...,N}| << N^{2/3}/log N for infinitely many N, improving Schoen's O(N^{2/3}) bound via a composite pairwise-coprime large sieve.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/12.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/53841f2d323f80ce0df7791e2462271084acc89e/FormalConjectures/ErdosProblems/12.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Erdos12.erdos_12.variants.baier.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/53841f2d323f80ce0df7791e2462271084acc89e/FormalConjectures/ErdosProblems/12.lean
+  relationship: adapts
+  note: Adapted Erdos12.erdos_12.variants.baier from upstream commit 53841f2d323f80ce0df7791e2462271084acc89e.
+- id: https://github.com/dumbjack/erdos-12-schoen-lean/tree/6927c768b2917f5b43dffd5e3f96dc9e1ab6eaa9
+  relationship: extends
+  note: Extends the self-contained Gallagher large sieve formalization of Schoen's O(N^{2/3}) bound (Erdos12.erdos_12.variants.schoen) to composite pairwise-coprime moduli to achieve Baier's O(N^{2/3}/log N) bound.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos12.erdos_12.variants.baier from
+    google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean intentionally
+    retains the sorry placeholder for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos12
+  statements:
+  - name: erdos_12.variants.baier
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/12.lean at
+      commit 53841f2d323f80ce0df7791e2462271084acc89e.
